@@ -1,7 +1,6 @@
 (define (domain hotel)
   (:requirements :strips :adl :typing :equality :fluents)
-
-  (:types habitacio reserva dia) ; Added 'dia' here
+  (:types habitacio reserva dia)
 
   (:predicates
     (servida ?r - reserva)
@@ -15,36 +14,39 @@
     (num_persona ?r - reserva)
     (inici ?r - reserva)
     (final ?r - reserva)
-    (desperdici ?h - habitacio)
-    (habitacions-obertes)
-    (reserves-assignades)
-    (val-dia ?d - dia) 
+    (val-dia ?d - dia)
+    (cost-total) ;; Centralitzem tota l'optimització aquí
   )
 
-  (:action asignar
+  (:action assignar
     :parameters (?r - reserva ?h - habitacio)
-    :precondition
-      (and
+    :precondition (and 
         (not (servida ?r))
         (>= (capacitat ?h) (num_persona ?r))
         (forall (?d - dia)
           (imply (and (>= (val-dia ?d) (inici ?r)) (<= (val-dia ?d) (final ?r)))
-                 (not (ocupada ?h ?d)))
-        )
-      )
-    :effect
-      (and
+                 (not (ocupada ?h ?d))))
+    )
+    :effect (and
         (servida ?r)
         (en ?r ?h)
-        (increase (reserves-assignades) 1)
-        (increase (desperdici ?h) (- (capacitat ?h) (num_persona ?r)))
+        ;; COST PER ASSIGNAR: desperdici + (possiblement) obrir habitació
+        (increase (cost-total) (- (capacitat ?h) (num_persona ?r)))
         (when (not (habitacio-utilitzada ?h))
               (and (habitacio-utilitzada ?h)
-                   (increase (habitacions-obertes) 1)))
+                   (increase (cost-total) 50))) ;; Cost d'obrir l'habitació
         (forall (?d - dia)
           (when (and (>= (val-dia ?d) (inici ?r)) (<= (val-dia ?d) (final ?r)))
-                (ocupada ?h ?d))
-        )
-      )
+                (ocupada ?h ?d)))
+    )
+  )
+
+  (:action descartar-reserva
+    :parameters (?r - reserva)
+    :precondition (not (servida ?r))
+    :effect (and 
+        (servida ?r)
+        (increase (cost-total) 100) ;; PENALITZACIÓ alta per no assignar
+    )
   )
 )
