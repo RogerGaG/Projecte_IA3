@@ -1,34 +1,55 @@
-(define (problem hotel-problem)
+(define (problem prueba-hotel-1)
   (:domain hotel)
 
   (:objects
-    h1 h2 h3 - habitacio
-    r1 r2 r3 r4 - reserva
+    h1 h2 h3 h4 h5 - habitacio
+    r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 - reserva
+    
   )
 
   (:init
-    ;; Capacitats
-    (= (capacitat h1) 2)
-    (= (capacitat h2) 3)
-    (= (capacitat h3) 4)
+    (= (capacitat h1) 3)
+    (= (capacitat h2) 4)
+    (= (capacitat h3) 2)
+    (= (capacitat h4) 4)
+    (= (capacitat h5) 2)
 
-    ;; Persones per reserva
     (= (num_persona r1) 2)
-    (= (num_persona r2) 3)
-    (= (num_persona r3) 1)
-    (= (num_persona r4) 4)
+    (= (num_persona r2) 1)
+    (= (num_persona r3) 2)
+    (= (num_persona r4) 3)
+    (= (num_persona r5) 4)
+    (= (num_persona r6) 4)
+    (= (num_persona r7) 4)
+    (= (num_persona r8) 2)
+    (= (num_persona r9) 2)
+    (= (num_persona r10) 4)
+    (= (num_persona r11) 1)
+    (= (num_persona r12) 1)
+    (= (num_persona r13) 2)
+    (= (num_persona r14) 1)
 
-    ;; Dies d'inici i final
-    (= (inici r1) 1)  (= (final r1) 3)
-    (= (inici r2) 2)  (= (final r2) 7)
-    (= (inici r3) 6)  (= (final r3) 6)
-    (= (inici r4) 5)  (= (final r4) 10)
+    (= (inici r1) 8)  (= (final r1) 29)
+    (= (inici r2) 17)  (= (final r2) 17)
+    (= (inici r3) 5)  (= (final r3) 20)
+    (= (inici r4) 12)  (= (final r4) 21)
+    (= (inici r5) 12)  (= (final r5) 24)
+    (= (inici r6) 6)  (= (final r6) 17)
+    (= (inici r7) 22)  (= (final r7) 27)
+    (= (inici r8) 4)  (= (final r8) 11)
+    (= (inici r9) 12)  (= (final r9) 13)
+    (= (inici r10) 21)  (= (final r10) 26)
+    (= (inici r11) 15)  (= (final r11) 19)
+    (= (inici r12) 7)  (= (final r12) 25)
+    (= (inici r13) 3)  (= (final r13) 5)
+    (= (inici r14) 18)  (= (final r14) 18)
 
-    ;; Inicialització metriques
     (= (reserves-assignades) 0)
     (= (desperdici h1) 0)
     (= (desperdici h2) 0)
     (= (desperdici h3) 0)
+    (= (desperdici h4) 0)
+    (= (desperdici h5) 0)
     (= (habitacions-obertes) 0)
   )
 
@@ -38,17 +59,32 @@
       (servida r2)
       (servida r3)
       (servida r4)
+      (servida r5)
+      (servida r6)
+      (servida r7)
+      (servida r8)
+      (servida r9)
+      (servida r10)
+      (servida r11)
+      (servida r12)
+      (servida r13)
+      (servida r14)
     )
   )
-
   (:metric maximize
     (+ 
-      (+ 
-        (+ 
-           (+ (* 100 (reserves-assignades))
-              (* -1 (desperdici h1)))
-           (* -1 (desperdici h2)))
-        (* -1 (desperdici h3)))
-      (* -50 (habitacions-obertes)))
+      (* 100 (reserves-assignades))
+      (+ (* -1 (desperdici h1))
+      (+ (* -1 (desperdici h2))
+      (+ (* -1 (desperdici h3))
+      (+ (* -1 (desperdici h4))
+      (+ (* -1 (desperdici h5))
+        (* -50 (habitacions-obertes))
+      )
+      )
+      )
+      )
+      )
+      )
   )
 )

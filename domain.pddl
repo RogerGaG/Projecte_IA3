@@ -5,6 +5,7 @@
         (servida ?r - reserva)
         (en ?r - reserva ?h - habitacio)
         (habitacio-utilitzada ?h - habitacio)
+        (ocupada ?h - habitacio )
     )
 
     (:functions
