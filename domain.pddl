@@ -1,49 +1,50 @@
 (define (domain hotel)
-    (:requirements :strips :adl :typing :equality :fluents)
+  (:requirements :strips :adl :typing :equality :fluents)
 
-    (:predicates
-        (servida ?r - reserva)
-        (en ?r - reserva ?h - habitacio)
-        (habitacio-utilitzada ?h - habitacio)
-        (ocupada ?h - habitacio )
-    )
+  (:types habitacio reserva dia) ; Added 'dia' here
 
-    (:functions
-        (capacitat ?h - habitacio)
-        (num_persona ?r - reserva)
-        (inici ?r - reserva)
-        (final ?r - reserva)
-        (desperdici ?h - habitacio)
-        (habitacions-obertes)
-        (reserves-assignades)
-    )
+  (:predicates
+    (servida ?r - reserva)
+    (en ?r - reserva ?h - habitacio)
+    (habitacio-utilitzada ?h - habitacio)
+    (ocupada ?h - habitacio ?d - dia)
+  )
 
-    (:action asignar
-        :parameters (?r - reserva ?h - habitacio)
-        :precondition
-            (and
-                (not (servida ?r))
-                (>= (capacitat ?h) (num_persona ?r))
-                (forall (?r2 - reserva)
-                    (imply
-                        (and (servida ?r2) (en ?r2 ?h))
-                        (or (> (inici ?r2) (final ?r))
-                            (> (inici ?r) (final ?r2))
-                        )
-                    )
-                )
-            )
-        :effect
-            (and
-                (servida ?r)
-                (en ?r ?h)
-                (increase (reserves-assignades) 1)
-                (increase (desperdici ?h) (- (capacitat ?h) (num_persona ?r)))
-                (when (not (habitacio-utilitzada ?h))
-                      (and  (habitacio-utilitzada ?h)
-                            (increase (habitacions-obertes) 1)
-                      )
-                )
-            )
-    )
+  (:functions
+    (capacitat ?h - habitacio)
+    (num_persona ?r - reserva)
+    (inici ?r - reserva)
+    (final ?r - reserva)
+    (desperdici ?h - habitacio)
+    (habitacions-obertes)
+    (reserves-assignades)
+    (val-dia ?d - dia) 
+  )
+
+  (:action asignar
+    :parameters (?r - reserva ?h - habitacio)
+    :precondition
+      (and
+        (not (servida ?r))
+        (>= (capacitat ?h) (num_persona ?r))
+        (forall (?d - dia)
+          (imply (and (>= (val-dia ?d) (inici ?r)) (<= (val-dia ?d) (final ?r)))
+                 (not (ocupada ?h ?d)))
+        )
+      )
+    :effect
+      (and
+        (servida ?r)
+        (en ?r ?h)
+        (increase (reserves-assignades) 1)
+        (increase (desperdici ?h) (- (capacitat ?h) (num_persona ?r)))
+        (when (not (habitacio-utilitzada ?h))
+              (and (habitacio-utilitzada ?h)
+                   (increase (habitacions-obertes) 1)))
+        (forall (?d - dia)
+          (when (and (>= (val-dia ?d) (inici ?r)) (<= (val-dia ?d) (final ?r)))
+                (ocupada ?h ?d))
+        )
+      )
+  )
 )
