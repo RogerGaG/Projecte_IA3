@@ -15,7 +15,7 @@
     (inici ?r - reserva)
     (final ?r - reserva)
     (val-dia ?d - dia)
-    (cost-total) ;; Centralitzem tota l'optimització aquí
+    (cost-total)
   )
 
   (:action assignar
@@ -30,11 +30,10 @@
     :effect (and
         (servida ?r)
         (en ?r ?h)
-        ;; COST PER ASSIGNAR: desperdici + (possiblement) obrir habitació
         (increase (cost-total) (- (capacitat ?h) (num_persona ?r)))
         (when (not (habitacio-utilitzada ?h))
               (and (habitacio-utilitzada ?h)
-                   (increase (cost-total) 50))) ;; Cost d'obrir l'habitació
+                   (increase (cost-total) 50)))
         (forall (?d - dia)
           (when (and (>= (val-dia ?d) (inici ?r)) (<= (val-dia ?d) (final ?r)))
                 (ocupada ?h ?d)))
@@ -46,7 +45,7 @@
     :precondition (not (servida ?r))
     :effect (and 
         (servida ?r)
-        (increase (cost-total) 100) ;; PENALITZACIÓ alta per no assignar
+        (increase (cost-total) 100) 
     )
   )
 )
