@@ -2,8 +2,8 @@
   (:domain hotel)
 
   (:objects
-    h1 h2 h3 - habitacio
-    r1 r2 r3 r4 r5 r6 - reserva
+    h1 - habitacio
+    r1 r2 - reserva
     d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 - dia
   )
 
@@ -39,23 +39,13 @@
     (= (val-dia d29) 29)
     (= (val-dia d30) 30)
 
-    (= (capacitat h1) 3)
-    (= (capacitat h2) 2)
-    (= (capacitat h3) 2)
+    (= (capacitat h1) 1)
 
-    (= (num_persona r1) 1)
+    (= (num_persona r1) 2)
     (= (num_persona r2) 4)
-    (= (num_persona r3) 1)
-    (= (num_persona r4) 3)
-    (= (num_persona r5) 2)
-    (= (num_persona r6) 3)
 
-    (= (inici r1) 6)  (= (final r1) 7)
-    (= (inici r2) 6)  (= (final r2) 9)
-    (= (inici r3) 28)  (= (final r3) 28)
-    (= (inici r4) 30)  (= (final r4) 30)
-    (= (inici r5) 17)  (= (final r5) 18)
-    (= (inici r6) 17)  (= (final r6) 17)
+    (= (inici r1) 28)  (= (final r1) 30)
+    (= (inici r2) 20)  (= (final r2) 21)
 
     (= (cost-total) 0)
   )
@@ -64,10 +54,6 @@
     (and
       (servida r1)
       (servida r2)
-      (servida r3)
-      (servida r4)
-      (servida r5)
-      (servida r6)
     )
   )
   (:metric minimize (cost-total))
