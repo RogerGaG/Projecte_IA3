@@ -6,6 +6,7 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include <set>
 
 using namespace std;
 
@@ -61,6 +62,19 @@ int main(int argc, char* argv[])
     for (int c = 1; c <= 4; c++)
         sort(per_cap[c].begin(), per_cap[c].end());
 
+    vector<int> np(reserves + 1);
+    vector<pair<int,int>> dies(reserves + 1);
+    set<int> dies_usats;
+
+    for (int i = 1; i <= reserves; i++) {
+        np[i] = dist_1_4(gen);
+        dies[i] = genera_inici_final(gen);
+        dies_usats.insert(dies[i].first);
+        dies_usats.insert(dies[i].second);
+    }
+
+    vector<int> dies_list(dies_usats.begin(), dies_usats.end());
+
     string ficher = "prueba" + to_string(num_proba) + ".pddl";
     ofstream out(ficher);
 
@@ -81,17 +95,19 @@ int main(int argc, char* argv[])
         else out << " - reserva" << endl;
     }
     out << "    ";
-    for (int i = 1; i <= 30; i++) {
-        out << "d" << i;
-        if (i < 30) out << " ";
+    for (size_t i = 0; i < dies_list.size(); i++) {
+        out << "d" << dies_list[i];
+        if (i + 1 < dies_list.size()) out << " ";
         else out << " - dia" << endl;
     }
     out << "  )" << endl << endl;
 
     out << "  (:init" << endl;
-    for (int i = 1; i <= 30; i++) {
-        out << "    (= (val-dia d" << i << ") " << i << ")";
-        if (i % 5 == 0 || i == 30) out << endl;
+    out << "    ";
+    for (size_t i = 0; i < dies_list.size(); i++) {
+        int d = dies_list[i];
+        out << "(= (val-dia d" << d << ") " << d << ")";
+        if ((i + 1) % 5 == 0 || i + 1 == dies_list.size()) out << endl;
         else out << " ";
     }
     out << endl;
@@ -116,11 +132,9 @@ int main(int argc, char* argv[])
     }
 
     for (int i = 1; i <= reserves; i++) {
-        int np = dist_1_4(gen);
-        auto dies = genera_inici_final(gen);
-        out << "    (= (num_persona r" << i << ") " << np
-            << ") (= (inici r" << i << ") " << dies.first
-            << ") (= (final r" << i << ") " << dies.second << ")" << endl;
+        out << "    (= (num_persona r" << i << ") " << np[i]
+            << ") (= (inici r" << i << ") " << dies[i].first
+            << ") (= (final r" << i << ") " << dies[i].second << ")" << endl;
     }
 
     out << endl;
