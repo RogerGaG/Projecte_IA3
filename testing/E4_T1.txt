@@ -24,13 +24,13 @@ advancing to distance:    2
 
 ff: found legal plan as follows
 
-step    0: ASSIGNAR R2 H1
-        1: ASSIGNAR R1 H1
+step    0: ASSIGNAR R1 H1
+        1: ASSIGNAR R2 H1
      
 
 time spent:    0.00 seconds instantiating 2 easy, 2 hard action templates
-               0.00 seconds reachability analysis, yielding 42 facts and 4 actions
-               0.00 seconds creating final representation with 16 relevant facts, 1 relevant fluents
+               0.00 seconds reachability analysis, yielding 14 facts and 4 actions
+               0.00 seconds creating final representation with 14 relevant facts, 1 relevant fluents
                0.00 seconds computing LNF
                0.00 seconds building connectivity graph
                0.00 seconds searching, evaluating 7 states, to a max depth of 0

@@ -14,12 +14,7 @@ checking for cyclic := effects --- OK.
 ff: search configuration is  best-first on 1*g(s) + 5*h(s) where
     metric is ((1.00*[RF0](COST-TOTAL)) - () + 0.00)
 
-advancing to distance:   15
-                         14
-                         13
-                         12
-                         11
-                         10
+advancing to distance:   10
                           9
                           8
                           7
@@ -27,3 +22,29 @@ advancing to distance:   15
                           5
                           4
                           3
+                          2
+                          1
+                          0
+
+ff: found legal plan as follows
+
+step    0: ASSIGNAR R1 H3
+        1: DESCARTAR-RESERVA R10
+        2: DESCARTAR-RESERVA R5
+        3: ASSIGNAR R7 H3
+        4: DESCARTAR-RESERVA R3
+        5: ASSIGNAR R4 H3
+        6: DESCARTAR-RESERVA R8
+        7: ASSIGNAR R2 H3
+        8: DESCARTAR-RESERVA R9
+        9: ASSIGNAR R6 H3
+     
+
+time spent:    0.00 seconds instantiating 10 easy, 10 hard action templates
+               0.00 seconds reachability analysis, yielding 87 facts and 20 actions
+               0.00 seconds creating final representation with 59 relevant facts, 1 relevant fluents
+               0.00 seconds computing LNF
+               0.00 seconds building connectivity graph
+               0.07 seconds searching, evaluating 8020 states, to a max depth of 0
+               0.07 seconds total time
+

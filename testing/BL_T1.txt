@@ -25,8 +25,8 @@ step    0: ASSIGNAR R1 H1
      
 
 time spent:    0.00 seconds instantiating 0 easy, 2 hard action templates
-               0.00 seconds reachability analysis, yielding 41 facts and 2 actions
-               0.00 seconds creating final representation with 15 relevant facts, 0 relevant fluents
+               0.00 seconds reachability analysis, yielding 13 facts and 2 actions
+               0.00 seconds creating final representation with 13 relevant facts, 0 relevant fluents
                0.00 seconds computing LNF
                0.00 seconds building connectivity graph
                0.00 seconds searching, evaluating 3 states, to a max depth of 1

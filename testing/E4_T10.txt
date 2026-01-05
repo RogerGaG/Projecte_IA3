@@ -1,0 +1,48 @@
+
+ff: parsing domain file
+domain 'HOTEL' defined
+ ... done.
+ff: parsing problem file
+problem 'PRUEBA-HOTEL-10' defined
+ ... done.
+
+
+metric established (normalized to minimize): ((1.00*[RF0](COST-TOTAL)) - () + 0.00)
+
+task contains conditional effects. turning off state domination.
+
+
+
+checking for cyclic := effects --- OK.
+
+ff: search configuration is  best-first on 1*g(s) + 5*h(s) where
+    metric is ((1.00*[RF0](COST-TOTAL)) - () + 0.00)
+
+advancing to distance:    7
+                          6
+                          5
+                          4
+                          3
+                          2
+                          1
+                          0
+
+ff: found legal plan as follows
+
+step    0: ASSIGNAR R5 H4
+        1: ASSIGNAR R7 H1
+        2: ASSIGNAR R2 H6
+        3: ASSIGNAR R1 H2
+        4: ASSIGNAR R6 H7
+        5: DESCARTAR-RESERVA R3
+        6: ASSIGNAR R4 H5
+     
+
+time spent:    0.00 seconds instantiating 7 easy, 52 hard action templates
+               0.00 seconds reachability analysis, yielding 216 facts and 59 actions
+               0.00 seconds creating final representation with 216 relevant facts, 1 relevant fluents
+               0.00 seconds computing LNF
+               0.00 seconds building connectivity graph
+               0.22 seconds searching, evaluating 12866 states, to a max depth of 0
+               0.22 seconds total time
+

@@ -14,46 +14,25 @@ checking for cyclic := effects --- OK.
 ff: search configuration is EHC, if that fails then  best-first on 1*g(s) + 5*h(s) where
     metric is  plan length
 
-Cueing down from goal distance:   15 into depth [1]
-                                  14            [1]
-                                  13            [1]
-                                  12            [1]
-                                  11            [1]
-                                  10            [1]
-                                   9            [1]
-                                   8            [1]
-                                   7            [1]
-                                   6            [1]
-                                   5            [1]
-                                   4            [1] --- pruning stopped --- [1]
+Cueing down from goal distance:   10 into depth [1]
+                                   9            [1] --- pruning stopped --- [1]
 
 Enforced Hill-climbing failed !
 switching to Best-first Search now.
 
 
-advancing to distance:   15
-                         14
-                         13
-                         12
-                         11
-                         10
+advancing to distance:   10
                           9
-                          8
-                          7
-                          6
-                          5
-                          4
-                          3
 
 best first search space empty! problem proven unsolvable.
 
 
 
-time spent:    0.00 seconds instantiating 0 easy, 74 hard action templates
-               0.00 seconds reachability analysis, yielding 338 facts and 74 actions
-               0.00 seconds creating final representation with 291 relevant facts, 0 relevant fluents
+time spent:    0.00 seconds instantiating 0 easy, 10 hard action templates
+               0.00 seconds reachability analysis, yielding 87 facts and 10 actions
+               0.00 seconds creating final representation with 59 relevant facts, 0 relevant fluents
                0.00 seconds computing LNF
                0.00 seconds building connectivity graph
-             228.35 seconds searching, evaluating 17190529 states, to a max depth of 1
-             228.35 seconds total time
+               0.00 seconds searching, evaluating 41 states, to a max depth of 1
+               0.00 seconds total time
 
