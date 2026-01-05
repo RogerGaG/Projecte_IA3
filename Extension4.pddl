@@ -7,7 +7,6 @@
     (en ?r - reserva ?h - habitacio)
     (habitacio-utilitzada ?h - habitacio)
     (ocupada ?h - habitacio ?d - dia)
-    ;; Predicats per a l'optimització (Symmetry Breaking)
     (seguent ?h1 ?h2 - habitacio)
     (primera-de-su-tipo ?h - habitacio)
   )
@@ -64,7 +63,7 @@
     :precondition (not (servida ?r))
     :effect (and
         (servida ?r)
-        (increase (cost-total) 1000) ;; Cost alt però no extrem
+        (increase (cost-total) 1000)
     )
   )
 )

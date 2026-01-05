@@ -6,7 +6,7 @@
     (servida ?r - reserva)
     (en ?r - reserva ?h - habitacio)
     (ocupada ?h - habitacio ?d - dia)
-    (habitacio-utilitzada ?h - habitacio) ;; Necessari per a la simetria
+    (habitacio-utilitzada ?h - habitacio)
     (seguent ?h1 ?h2 - habitacio)
     (primera-de-su-tipo ?h - habitacio)
   )
